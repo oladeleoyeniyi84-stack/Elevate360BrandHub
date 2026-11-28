@@ -1,0 +1,25 @@
+name: Dashboard Blog Editor Navigation Validation
+on:
+  pull_request:
+    paths:
+      - "client/src/pages/Dashboard.tsx"
+      - ".github/workflows/dashboard-blog-edit-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editor-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies safely
+        run: npm ci --ignore-scripts
+      - name: TypeScript check
+        run: npm run check
+      - name: Production build
+        run: npm run build
