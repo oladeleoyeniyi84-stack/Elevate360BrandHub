@@ -70,8 +70,16 @@ export function parseInline(text: string): ReactNode[] {
   });
 }
 
-export default function BlogMarkdown({ body }: { body: string }) {
+export default function BlogMarkdown({ body, suppressLeadingH1 = false }: { body: string; suppressLeadingH1?: boolean }) {
   const lines = body.replace(/\r\n/g, "\n").split("\n");
+  // A blog page and the Dashboard preview already render the canonical post
+  // title above the article. Suppress ONLY the first substantive line when
+  // it is a Markdown H1. Never delete or rewrite the stored Markdown.
+  // Other headings (including later H1s) and all article content remain.
+  if (suppressLeadingH1) {
+    const first = lines.findIndex(line => line.trim().length > 0);
+    if (first !== -1 && /^#\s+\S/.test(lines[first])) lines.splice(first, 1);
+  }
   const output: ReactNode[] = [];
   let i = 0;
   while (i < lines.length) {
