@@ -34,3 +34,39 @@ test("renders only same-origin allowed media, with caption and alt text", () => 
   const unsafe = render("![Tracker](javascript:alert(1))");
   assert.doesNotMatch(unsafe, /<img/);
 });
+
+test("canonical blog title suppresses only initial H1 without changing source or illustration", () => {
+  const body = [
+    "# Git Blob Explained: How Git Really Stores Your Code Behind the Scenes",
+    "",
+    "### Understanding Git objects",
+    "",
+    "## 4. Core Git Internals",
+    "",
+    "![Architecture](/api/blog-media/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee)",
+    "",
+    "*An accurate technical diagram.*",
+    "",
+    "## 5. Staging",
+    "",
+    "The next section.",
+  ].join("\n");
+  const defaultHtml = render(body);
+  const withTitle = renderToStaticMarkup(createElement(BlogMarkdown, { body, suppressLeadingH1: true }));
+  assert.match(defaultHtml, /Git Blob Explained: How Git Really Stores Your Code/);
+  assert.doesNotMatch(withTitle, /Git Blob Explained: How Git Really Stores Your Code/);
+  assert.match(withTitle, /Understanding Git objects/);
+  assert.match(withTitle, /alt="Architecture"/);
+  assert.match(withTitle, /An accurate technical diagram/);
+  assert.match(withTitle, /5. Staging/);
+  assert.ok(body.startsWith("# Git Blob Explained"));
+});
+
+test("title suppression leaves later H1s intact and never drops an opening paragraph", () => {
+  const html = renderToStaticMarkup(createElement(BlogMarkdown, {
+    body: "Intro paragraph.\n\n# Later heading\n\nContent",
+    suppressLeadingH1: true
+  }));
+  assert.match(html, /Intro paragraph/);
+  assert.match(html, /Later heading/);
+});

@@ -115,7 +115,7 @@ export default function BlogPostPage() {
               </div>
 
               <div className="border-t border-white/8 pt-8">
-                <BlogMarkdown body={post.body} />
+                <BlogMarkdown body={post.body} suppressLeadingH1 />
               </div>
 
               <div className="mt-12 pt-8 border-t border-white/8 flex items-center justify-between">
