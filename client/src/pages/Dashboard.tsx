@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Testimonial } from "@shared/schema";
 import {
@@ -1822,6 +1822,15 @@ function BlogTab() {
   });
   const [editing, setEditing] = useState<number | null>(null);
   const [showForm, setShowForm] = useState(false);
+  const editFormRef = useRef<HTMLDivElement>(null);
+
+  // The form is above the post list. Without scrolling, clicking Edit on a
+  // lower card appears to do nothing, even though its state is updated.
+  useEffect(() => {
+    if (showForm && editing !== null) {
+      editFormRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [showForm, editing]);
 
   const { data: posts = [], isLoading } = useQuery<DashBlogPost[]>({
     queryKey: ["/api/dashboard/posts"],
@@ -1915,7 +1924,7 @@ function BlogTab() {
       </div>
 
       {showForm && (
-        <div className="lux-card space-y-4">
+        <div ref={editFormRef} className="lux-card space-y-4 scroll-mt-24" data-testid="blog-edit-form">
           <h3 className="font-semibold text-white text-sm">{editing ? "Edit Post" : "New Post"}</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
@@ -2016,6 +2025,7 @@ function BlogTab() {
                   {p.published ? <ToggleRight className="h-5 w-5 text-green-400" /> : <ToggleLeft className="h-5 w-5" />}
                 </button>
                 <button onClick={() => startEdit(p)} data-testid={`button-blog-edit-${p.id}`}
+                  type="button" title={`Edit ${p.title}`} aria-label={`Edit blog post: ${p.title}`}
                   className="text-white/30 hover:text-primary transition-colors">
                   <PenLine className="h-4 w-4" />
                 </button>
