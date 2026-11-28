@@ -1,0 +1,28 @@
+name: Blog Markdown and Dashboard Preview Validation
+on:
+  pull_request:
+    paths:
+      - "client/src/components/blog/**"
+      - "client/src/pages/Dashboard.tsx"
+      - ".github/workflows/blog-markdown-preview-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  markdown-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked packages with lifecycle scripts blocked
+        run: npm ci --ignore-scripts
+      - name: Shared Markdown rendering and image safety tests
+        run: npx tsx --test client/src/components/blog/BlogMarkdown.test.ts client/src/components/blog/BlogMarkdown.render.test.ts
+      - name: TypeScript check
+        run: npm run check
+      - name: Production build
+        run: npm run build

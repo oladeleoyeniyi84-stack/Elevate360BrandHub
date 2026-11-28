@@ -18,6 +18,7 @@ import DashboardSummaryCards from "@/components/dashboard/DashboardSummaryCards"
 import { AutomationSummaryCards } from "@/components/dashboard/AutomationSummaryCards";
 import { RecoveryQueueTable } from "@/components/dashboard/RecoveryQueueTable";
 import { ContentOpportunitiesPanel } from "@/components/dashboard/ContentOpportunitiesPanel";
+import BlogMarkdown from "@/components/blog/BlogMarkdown";
 import { AutonomousAlertsPanel } from "@/components/dashboard/AutonomousAlertsPanel";
 import type { SourcePerformanceSnapshot, FunnelLeakReport, OfferPerformanceSnapshot, GrowthExperiment } from "@/types/growth";
 import { SourcePerformancePanel } from "@/components/dashboard/SourcePerformancePanel";
@@ -1823,6 +1824,7 @@ function BlogTab() {
   const [editing, setEditing] = useState<number | null>(null);
   const [showForm, setShowForm] = useState(false);
   const editFormRef = useRef<HTMLDivElement>(null);
+  const [blogViewMode, setBlogViewMode] = useState<"edit" | "split" | "preview">("split");
 
   // The form is above the post list. Without scrolling, clicking Edit on a
   // lower card appears to do nothing, even though its state is updated.
@@ -1898,6 +1900,7 @@ function BlogTab() {
   });
 
   const startEdit = (p: DashBlogPost) => {
+    setBlogViewMode("split");
     setForm({
       title: p.title, slug: p.slug, excerpt: p.excerpt,
       body: p.body, category: p.category,
@@ -1970,15 +1973,48 @@ function BlogTab() {
               />
             </div>
           </div>
-          <div>
-            <label className="block text-xs text-white/40 mb-1">Content (Markdown supported)</label>
-            <textarea
-              className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-primary/50 min-h-[160px] resize-y"
-              value={form.body}
-              data-testid="input-blog-content"
-              onChange={e => setForm(f => ({ ...f, body: e.target.value }))}
-              placeholder="Write your post content here..."
-            />
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label htmlFor="blog-markdown-source" className="text-xs text-white/60">Content (Markdown supported)</label>
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Blog editor display mode">
+                {(["edit", "split", "preview"] as const).map(mode => (
+                  <button key={mode} type="button"
+                    data-testid={`button-blog-mode-${mode}`}
+                    aria-pressed={blogViewMode === mode}
+                    onClick={() => setBlogViewMode(mode)}
+                    className={`text-xs rounded-lg px-3 py-1.5 border transition-colors ${blogViewMode === mode
+                      ? "bg-[#F4A62A]/20 border-[#F4A62A] text-[#F4A62A]"
+                      : "bg-white/5 border-white/10 text-white/60 hover:text-white"}`}>
+                    {mode === "edit" ? "Markdown" : mode === "split" ? "Split view" : "Preview"}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div className={blogViewMode === "split" ? "grid grid-cols-1 lg:grid-cols-2 gap-3" : ""}>
+              {blogViewMode !== "preview" && (
+                <div className="min-w-0">
+                  <textarea id="blog-markdown-source"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-primary/50 min-h-[28rem] resize-y font-mono leading-relaxed"
+                    value={form.body} data-testid="input-blog-content"
+                    onChange={e => setForm(f => ({ ...f, body: e.target.value }))}
+                    placeholder="Write your post content here..."
+                    spellCheck={false}
+                  />
+                  <p className="text-white/40 text-xs mt-1">Source Markdown · {form.body.trim() ? form.body.trim().split(/\s+/).length : 0} words · {form.body.length} characters</p>
+                </div>
+              )}
+              {blogViewMode !== "edit" && (
+                <section aria-label="Rendered blog preview" data-testid="panel-dashboard-blog-preview"
+                  className="min-w-0 max-h-[42rem] overflow-y-auto overflow-x-hidden bg-[#101827] border border-white/10 rounded-xl p-4 sm:p-5">
+                  <div className="border-b border-white/10 pb-3 mb-4">
+                    <div className="text-xs text-amber-300">Preview only · {editing !== null ? "Saved publication state unchanged" : "New unpublished draft"}</div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-white mt-2">{form.title || "Untitled article"}</h2>
+                    {form.excerpt && <p className="text-white/50 text-sm mt-2">{form.excerpt}</p>}
+                  </div>
+                  <BlogMarkdown body={form.body} />
+                </section>
+              )}
+            </div>
           </div>
           <div className="flex gap-2 pt-2">
             <button

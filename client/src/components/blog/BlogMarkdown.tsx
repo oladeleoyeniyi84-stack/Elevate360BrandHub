@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 
 // Strict image URL policy: uploaded images are served by our dedicated media
 // endpoint. No data:, javascript:, HTML, SVG, or third-party tracking pixels.
@@ -40,16 +40,35 @@ export function insertAfterHeading(markdown: string, heading: string, insertion:
   return lines.join("\n");
 }
 
-const parseInline = (text: string): ReactNode[] => {
-  const tokens = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https:\/\/[^\s)]+\))/g);
-  return tokens.map((part, i) => {
-    if (part.startsWith("**") && part.endsWith("**")) return <strong key={i} className="font-semibold text-white">{part.slice(2, -2)}</strong>;
-    if (part.startsWith("`") && part.endsWith("`")) return <code key={i} className="text-amber-200 bg-white/10 px-1 rounded">{part.slice(1, -1)}</code>;
-    const link = part.match(/^\[([^\]]+)\]\((https:\/\/[^\s)]+)\)$/);
-    if (link) return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline break-all">{link[1]}</a>;
+// A deliberately restricted, React-node Markdown renderer. No HTML is parsed,
+// evaluated or injected; only HTTPS links and same-origin persisted media are
+// eligible for interactive output. This parser is shared by draft and public views.
+const INLINE_TOKENS = /(\`[^\`\n]+\`|\*\*[^*\n]+(?:\*[^*\n]+)*\*\*|__[^_\n]+(?:_[^_\n]+)*__|~~[^~\n]+~~|\*[^*\n]+\*|_[^_\n]+_|\[[^\]\n]+\]\(https:\/\/[^\s)]+\)|\\[\\\`*_~])/g;
+
+export function parseInline(text: string): ReactNode[] {
+  return text.split(INLINE_TOKENS).filter(Boolean).map((part, i) => {
+    if (part.length === 2 && part.startsWith("\\")) return part.slice(1);
+    if (part.startsWith("\`") && part.endsWith("\`")) {
+      return <code key={i} className="text-amber-200 bg-white/10 px-1 rounded">{part.slice(1,-1)}</code>;
+    }
+    if ((part.startsWith("**") && part.endsWith("**")) ||
+        (part.startsWith("__") && part.endsWith("__"))) {
+      return <strong key={i} className="font-semibold text-white">{parseInline(part.slice(2,-2))}</strong>;
+    }
+    if (part.startsWith("~~") && part.endsWith("~~")) {
+      return <del key={i}>{parseInline(part.slice(2,-2))}</del>;
+    }
+    if ((part.startsWith("*") && part.endsWith("*")) ||
+        (part.startsWith("_") && part.endsWith("_"))) {
+      return <em key={i}>{parseInline(part.slice(1,-1))}</em>;
+    }
+    const link = part.match(/^\[([^\]\n]+)\]\((https:\/\/[^\s)]+)\)$/);
+    if (link) {
+      return <a key={i} href={link[2]} target="_blank" rel="noopener noreferrer" className="text-amber-300 underline break-all">{link[1]}</a>;
+    }
     return part;
   });
-};
+}
 
 export default function BlogMarkdown({ body }: { body: string }) {
   const lines = body.replace(/\r\n/g, "\n").split("\n");
