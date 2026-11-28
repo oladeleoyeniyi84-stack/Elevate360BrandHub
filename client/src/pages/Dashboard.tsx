@@ -2011,7 +2011,7 @@ function BlogTab() {
                     <h2 className="text-xl sm:text-2xl font-bold text-white mt-2">{form.title || "Untitled article"}</h2>
                     {form.excerpt && <p className="text-white/50 text-sm mt-2">{form.excerpt}</p>}
                   </div>
-                  <BlogMarkdown body={form.body} />
+                  <BlogMarkdown body={form.body} suppressLeadingH1 />
                 </section>
               )}
             </div>
