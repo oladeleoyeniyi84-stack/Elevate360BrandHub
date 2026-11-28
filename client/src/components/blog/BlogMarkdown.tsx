@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import React, { type ReactNode } from "react";
 
 // Strict image URL policy: uploaded images are served by our dedicated media
 // endpoint. No data:, javascript:, HTML, SVG, or third-party tracking pixels.
