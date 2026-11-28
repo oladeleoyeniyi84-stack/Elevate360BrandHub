@@ -50,7 +50,7 @@ test("canonical blog title suppresses only initial H1 without changing source or
     "## 5. Staging",
     "",
     "The next section.",
-  ].join("\\n").replace(/\\\\n/g, "\\n");
+  ].join("\n");
   const defaultHtml = render(body);
   const withTitle = renderToStaticMarkup(createElement(BlogMarkdown, { body, suppressLeadingH1: true }));
   assert.match(defaultHtml, /Git Blob Explained: How Git Really Stores Your Code/);
@@ -64,7 +64,7 @@ test("canonical blog title suppresses only initial H1 without changing source or
 
 test("title suppression leaves later H1s intact and never drops an opening paragraph", () => {
   const html = renderToStaticMarkup(createElement(BlogMarkdown, {
-    body: "Intro paragraph.\\n\\n# Later heading\\n\\nContent",
+    body: "Intro paragraph.\n\n# Later heading\n\nContent",
     suppressLeadingH1: true
   }));
   assert.match(html, /Intro paragraph/);
