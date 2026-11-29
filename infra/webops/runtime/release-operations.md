@@ -52,6 +52,12 @@ immediately before using it. Do not overlay the dirty checkout or old release.
 Use separately reviewed verifier code. Preserve the verified source tree; build in
 a separate context if generation writes files.
 
+The source-package receipt is invalid for release preparation if the selected commit
+omits any service entry point or its core execution chain. The packager now requires
+the boot gate, capacity gate, guarded runner and both systemd units, and tests derive
+the three referenced JavaScript entry points from the unit. This proves archive
+completeness for those tracked files, not that the unit was installed or executed.
+
 Build the candidate image in the approved build environment. Record source/archive
 digest, build inputs/logs, resolved base-image digest and resulting local image ID.
 The current Dockerfile uses a mutable node:24-alpine tag and package installation;
