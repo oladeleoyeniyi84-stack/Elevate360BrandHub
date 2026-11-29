@@ -16,8 +16,12 @@ The output name includes the commit; an existing file is never overwritten.
 
 Included scope: tracked infra/webops/runtime and infra/webops/validation files,
 the three TypeScript gateway policy/transport sources, and the dedicated WebOps
-nftables configuration. The packager rejects symlinks, submodules, unsafe names,
-hidden/generated directories, unsupported extensions and missing core files.
+nftables configuration. Required files include the worker/gateway/report execution
+chain plus the exact boot gate, capacity gate, guarded scheduled runner and both
+systemd units used for activation. The legacy unguarded CLI may remain as an
+operator tool but cannot satisfy the required service entry point. The packager
+rejects symlinks, submodules, unsafe names, hidden/generated directories,
+unsupported extensions and an incomplete execution or activation closure.
 Each blob is limited to 1 MiB, with at most 200 files and 8 MiB aggregate source.
 Review tracked configuration for sensitive content before transfer; extension
 filtering is not a general secret scanner. Unrelated application files are excluded.
@@ -36,7 +40,7 @@ Release sequence still required:
    a new versioned release directory rather than extracting over that checkout.
 3. Use the staging verifier below to validate archive members and manifest before
    writing a new release directory. Build and record the exact image identity,
-   then prepare replacement and rollback configuration (still unfinished).
+   then prepare and verify separate candidate and rollback configurations.
 4. Keep scheduling disabled. Complete reconciled deployment, revised network tests,
    firewall/reboot evidence, retention/alerts and the stop/rollback rehearsal.
 5. Activate only after technical gates pass under the recorded Founder authority.
