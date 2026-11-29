@@ -7,6 +7,7 @@ import subprocess
 import tarfile
 import tempfile
 import unittest
+import re
 
 spec = importlib.util.spec_from_file_location('packager', Path(__file__).with_name('package-release.py'))
 packager = importlib.util.module_from_spec(spec)
@@ -79,6 +80,31 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             packager.package(self.repo, commit, self.out)
         self.assertEqual(list(self.out.iterdir()), [])
+
+    def test_activation_entry_points_are_required_and_missing_gate_blocks(self):
+        service = Path(__file__).with_name('systemd').joinpath('webops-monitor.service').read_text()
+        referenced = {
+            'infra/webops/runtime/' + match
+            for match in re.findall(r'/infra/webops/runtime/([A-Za-z0-9_-]+\.mjs)', service)
+        }
+        self.assertEqual(referenced, {
+            'infra/webops/runtime/boot-gate.mjs',
+            'infra/webops/runtime/capacity-gate.mjs',
+            'infra/webops/runtime/guarded-scheduled-runner-cli.mjs',
+        })
+        self.assertTrue(referenced.issubset(packager.REQUIRED))
+        self.assertNotIn('infra/webops/runtime/scheduled-runner-cli.mjs', packager.REQUIRED)
+        for name in sorted(referenced):
+            with self.subTest(name=name):
+                root = self.root / ('missing-' + Path(name).stem)
+                out = root / 'output'
+                out.mkdir(parents=True, mode=0o700)
+                self.git('rm', '-q', name)
+                commit = self.commit_all()
+                with self.assertRaises(ValueError):
+                    packager.package(self.repo, commit, out)
+                self.assertEqual(list(out.iterdir()), [])
+                self.git('revert', '--no-edit', 'HEAD')
 
     def test_symlink_and_environment_file_block(self):
         target = self.repo / 'infra/webops/runtime/secret.env'
