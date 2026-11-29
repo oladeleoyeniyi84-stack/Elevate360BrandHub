@@ -1632,8 +1632,9 @@ requires each in the packager closure and proves removing boot-gate.mjs,
 capacity-gate.mjs or guarded-scheduled-runner-cli.mjs makes packaging fail without
 an output artifact. Existing deterministic packaging, dirty-checkout preservation,
 stage verification, Compose model, audit snapshot and host evidence tests passed.
-Node source is unchanged and its 143 tests were not rerun locally. New full GitHub
-CI is pending.
+Node source is unchanged and its 143 tests were not rerun locally. Full WebOps CI
+run 197 succeeded at dd8bb87510068862689210cf1eaee4003befdcba:
+https://github.com/oladeleoyeniyi84-stack/Elevate360BrandHub/actions/runs/46219144328.
 
 This proves tracked source-archive completeness for the reviewed service components;
 it does not authenticate the selected commit, pin the mutable base image, reproduce
