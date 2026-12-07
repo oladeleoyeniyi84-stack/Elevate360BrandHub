@@ -256,7 +256,7 @@ export default function Work() {
         <div className="max-w-6xl mx-auto space-y-24">
           {/* Filters */}
           <div className="flex gap-2 flex-wrap" role="group" aria-label="Filter projects">
-            {WORK_FILTERS.map((f) => (
+            {WORK_FILTERS.filter((f) => f === "All" || allProjects.some((p) => p.filters.includes(f))).map((f) => (
               <button
                 key={f}
                 onClick={() => onFilter(f)}
@@ -320,12 +320,14 @@ export default function Work() {
               </section>
 
               {/* 4. Creative and Personal Experiences */}
-              <section aria-labelledby="creative-heading">
-                <SectionHeading eyebrow="Creative Experiences" title="Creative and Personal Experiences" id="creative-heading" />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {creative.map((p) => <ProjectCard key={p.id} project={p} />)}
-                </div>
-              </section>
+              {creative.length > 0 && (
+                <section aria-labelledby="creative-heading">
+                  <SectionHeading eyebrow="Creative Experiences" title="Creative and Personal Experiences" id="creative-heading" />
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {creative.map((p) => <ProjectCard key={p.id} project={p} />)}
+                  </div>
+                </section>
+              )}
 
               {/* 5. How We Work */}
               <section aria-labelledby="process-heading">
