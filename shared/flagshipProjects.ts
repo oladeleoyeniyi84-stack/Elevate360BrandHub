@@ -247,37 +247,6 @@ export const FLAGSHIP_PROJECTS: FlagshipProject[] = [
     sortOrder: 5,
   },
   {
-    id: "ranti-dele-wedding",
-    slug: "ranti-and-dele-wedding-experience",
-    title: "Ranti & Dele Wedding Digital Experience",
-    shortTitle: "Wedding Experience",
-    category: "Private Event Technology & Wedding Planning",
-    summary:
-      "A personalized wedding-planning and guest-experience platform combining an interactive invitation, event details, travel guidance, accommodation information, registry access, and branded social sharing.",
-    fullDescription:
-      "The Ranti & Dele Wedding Digital Experience demonstrates how Elevate360Official applies technology, design, logistics, branding, and storytelling to a major personal event. The platform brings invitation presentation, ceremony and reception information, travel recommendations, hotel guidance, registry access, guest communication, and social-preview optimization into one cohesive experience.",
-    status: "Completed",
-    visibility: "public",
-    featured: true,
-    homepageFeatured: true,
-    capabilities: [
-      "Interactive digital invitation",
-      "Travel & hotel guidance",
-      "Registry integration",
-      "Mobile guest experience",
-      "Custom domain configuration",
-    ],
-    externalUrl: "https://rantianddele.com",
-    startDateLabel: "Launched September 2026",
-    disclaimer:
-      "Private addresses, schedules, guest information, and planning details are not published.",
-    ctaLabel: "Visit Wedding Experience",
-    ctaRoute: "https://rantianddele.com",
-    workSection: "creative",
-    filters: ["Creative Experiences", "Websites & Platforms"],
-    sortOrder: 6,
-  },
-  {
     id: "revenue-intelligence",
     slug: "revenue-intelligence-system",
     title: "Revenue Intelligence System",
