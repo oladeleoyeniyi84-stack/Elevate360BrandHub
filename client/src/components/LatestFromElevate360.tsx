@@ -77,6 +77,16 @@ export function LatestFromElevate360() {
                     className={`lux-card rounded-2xl p-6 flex flex-col gap-3 hover:-translate-y-1 transition-all duration-200 group`}
                     data-testid={`card-latest-post-${post.id}`}
                   >
+                    {idx === 0 && (
+                      <img
+                        src="/brand/elevate360-header-logo-transparent.png"
+                        alt=""
+                        width={960}
+                        height={640}
+                        className="block h-28 w-full rounded-xl bg-[#101827] object-contain"
+                        loading="lazy"
+                      />
+                    )}
                     <div className="flex items-center gap-3 text-xs text-white/50">
                       <span
                         className="rounded-full px-2.5 py-0.5 font-medium capitalize"

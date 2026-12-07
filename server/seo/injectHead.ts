@@ -3,6 +3,9 @@
 // any error leaves the template's safe home-page defaults untouched.
 
 import { resolveRouteMeta, renderHeadHtml } from "./meta";
+import { canonicalPath } from "./canonical";
+import { storage } from "../storage";
+import { addDiscoveryContent } from "./discoveryContent";
 
 const REGION_RE = /<!-- seo:head:start[\s\S]*?<!-- seo:head:end -->/;
 
@@ -16,7 +19,10 @@ export async function applySeoHead(html: string, rawUrl: string): Promise<string
       `\n    <!-- seo:head:end -->`;
     // Function replacement: title/description content must never be
     // interpreted as $-replacement patterns.
-    return html.replace(REGION_RE, () => block);
+    const withHead = html.replace(REGION_RE, () => block);
+    return await addDiscoveryContent(withHead, canonicalPath(rawUrl), meta, () =>
+      storage.getLatestPublishedBlogPosts(3),
+    );
   } catch {
     return html;
   }
