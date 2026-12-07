@@ -83,13 +83,15 @@ async function main() {
   check("7. External links use rel=noopener noreferrer",
     WORK_PAGE.includes(`rel="noopener noreferrer"`) && HOME_SECTION.includes(`rel="noopener noreferrer"`));
 
-  // 8. Wedding project links to rantianddele.com
-  const wedding = FLAGSHIP_PROJECTS.find((p) => p.id === "ranti-dele-wedding");
-  check("8. Wedding links to https://rantianddele.com", wedding?.externalUrl === "https://rantianddele.com" && wedding?.ctaRoute === "https://rantianddele.com");
+  // 8. The wedding showcase no longer appears on the public brand hub.
+  const wasWeddingShowcase = (p: (typeof FLAGSHIP_PROJECTS)[number]) =>
+    p.id === "ranti-dele-wedding" || [p.ctaRoute, p.externalUrl].includes("https://rantianddele.com");
+  check("8. Portfolio and homepage omit the wedding showcase",
+    !FLAGSHIP_PROJECTS.some(wasWeddingShowcase) && !getPublicProjects().some(wasWeddingShowcase) && !homeProjects.some(wasWeddingShowcase));
+  check("8b. The /work HTML and structured data omit the wedding showcase",
+    !/rantianddele\.com|Ranti &(?:amp;)? Dele Wedding Digital Experience/i.test(work.text));
 
   // 9-10. Status honesty for named projects
-  const weddingProject = FLAGSHIP_PROJECTS.find((p) => p.id === "ranti-dele-wedding");
-  check("8b. Wedding project marked Completed after September 2026 launch", weddingProject?.status === "Completed" && weddingProject?.startDateLabel === "Launched September 2026");
   check("9. Project Nehemiah labeled In Development", FLAGSHIP_PROJECTS.find((p) => p.id === "project-nehemiah")?.status === "In Development");
   check("10. Operation ASCEND labeled Active Collaboration", FLAGSHIP_PROJECTS.find((p) => p.id === "operation-ascend")?.status === "Active Collaboration");
 
