@@ -275,7 +275,7 @@ export async function registerRoutes(
 
   app.get("/robots.txt", (_req, res) => {
     res.type("text/plain").send(
-      "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /ops\nDisallow: /authority\nDisallow: /marketplace-admin\nDisallow: /checkout/\nDisallow: /account\n\nSitemap: https://www.elevate360official.com/sitemap.xml\n",
+      "User-agent: *\nAllow: /\nAllow: /api/blog/\nDisallow: /api/\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /ops\nDisallow: /authority\nDisallow: /marketplace-admin\nDisallow: /checkout/\nDisallow: /account\n\nSitemap: https://www.elevate360official.com/sitemap.xml\n",
     );
   });
 
@@ -891,11 +891,14 @@ export async function registerRoutes(
   });
 
   app.get("/api/blog/posts", async (_req, res) => {
+    res.set("X-Robots-Tag", "noindex");
     const posts = await storage.getBlogPosts(true);
     res.json(posts);
   });
 
+  // Crawlers may fetch this public resource to render the article; only the HTML page belongs in search.
   app.get("/api/blog/:slug", async (req, res) => {
+    res.set("X-Robots-Tag", "noindex");
     const slug = req.params.slug;
     if (!/^[a-z0-9-]{1,200}$/.test(slug)) return res.status(404).json({ error: "Not found" });
     const post = await storage.getBlogPostBySlug(slug);
