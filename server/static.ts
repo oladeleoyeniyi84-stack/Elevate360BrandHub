@@ -12,7 +12,7 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(express.static(distPath, { index: false }));
 
   const indexPath = path.resolve(distPath, "index.html");
   const template = fs.readFileSync(indexPath, "utf-8");
