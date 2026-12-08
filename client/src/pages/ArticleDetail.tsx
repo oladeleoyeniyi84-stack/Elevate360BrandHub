@@ -114,7 +114,7 @@ export default function ArticleDetail() {
             publisher: {
               "@type": "Organization",
               name: "Elevate360Official",
-              logo: { "@type": "ImageObject", url: "https://www.elevate360official.com/social-preview/elevate360-logo-share.png" },
+              logo: { "@type": "ImageObject", url: "https://www.elevate360official.com/social-preview/elevate360official-approved-1200x630.png" },
             },
             mainEntityOfPage: `https://www.elevate360official.com${seoPath}`,
           })}
