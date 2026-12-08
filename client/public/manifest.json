@@ -11,19 +11,19 @@
   "categories": ["business", "lifestyle", "entertainment"],
   "icons": [
     {
-      "src": "/favicon.png",
-      "sizes": "64x64",
+      "src": "/brand/elevate360-app-icon-v2-192.png",
+      "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/social-preview/elevate360-logo-share.png",
-      "sizes": "1200x630",
+      "src": "/brand/elevate360-app-icon-v2-512.png",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/social-preview/elevate360-logo-share.png",
+      "src": "/brand/elevate360-app-icon-v2-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -31,7 +31,7 @@
   ],
   "screenshots": [
     {
-      "src": "/social-preview/elevate360-logo-share.png",
+      "src": "/social-preview/elevate360official-approved-1200x630.png",
       "sizes": "1200x630",
       "type": "image/png",
       "form_factor": "wide",
@@ -44,21 +44,21 @@
       "short_name": "Apps",
       "description": "Explore Elevate360 mobile apps",
       "url": "/#apps",
-      "icons": [{ "src": "/favicon.png", "sizes": "64x64" }]
+      "icons": [{ "src": "/brand/elevate360-app-icon-v2-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Books",
       "short_name": "Books",
       "description": "Browse Elevate360 books on Amazon",
       "url": "/#books",
-      "icons": [{ "src": "/favicon.png", "sizes": "64x64" }]
+      "icons": [{ "src": "/brand/elevate360-app-icon-v2-192.png", "sizes": "192x192", "type": "image/png" }]
     },
     {
       "name": "Music",
       "short_name": "Music",
       "description": "Listen to Elevate360 music on Audiomack",
       "url": "/#music",
-      "icons": [{ "src": "/favicon.png", "sizes": "64x64" }]
+      "icons": [{ "src": "/brand/elevate360-app-icon-v2-192.png", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }
