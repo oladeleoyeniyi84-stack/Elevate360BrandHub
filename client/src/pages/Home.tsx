@@ -1247,10 +1247,15 @@ export default function Home() {
                   Shop My Books on Amazon
                 </a>
                 <a
-                  href="https://www.amazon.com/stores/Oladele-Oyeniyi/author/B0GCMSCWPV?ref=ap_rdr&shoppingPortalEnabled=true&ccs_id=6b61ffb3-1a86-4ecc-a3b9-bcb63f0525ae"
+                  href="https://www.amazon.com/shop/influencer-b46f99c6?ccs_id=22e1a1a9-5a73-4221-b161-07ba57018c1f"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackRevenueEvent("affiliate_click", "book_sale", { productName: "Amazon Author Central" })}
+                  rel="noopener noreferrer sponsored"
+                  onClick={() =>
+                    trackRevenueEvent("affiliate_click", "book_sale", {
+                      productName: "Amazon Influencer Storefront",
+                      metadata: { source: "books_page_author_link", destination: "amazon_influencer_storefront" },
+                    })
+                  }
                   data-testid="link-amazon-author-central"
                   className="inline-flex items-center min-h-[44px] text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors"
                 >
