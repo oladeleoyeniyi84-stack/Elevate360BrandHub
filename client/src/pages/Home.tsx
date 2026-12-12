@@ -57,6 +57,92 @@ const featuredBook =
 const bookTogether = "https://m.media-amazon.com/images/I/61XmcRNAyTL._SY466_.jpg";
 const bookOneCleanMeal = "https://m.media-amazon.com/images/I/41zbjQDKkNL._SY466_.jpg";
 
+const homepageMusic = {
+  track: {
+    title: "Growth Season",
+    embed: "https://audiomack.com/embed/elevate360music/song/growth-season",
+    url: "https://audiomack.com/elevate360music/song/growth-season",
+    height: 252,
+  },
+  album: {
+    title: "ELEVATE: A Mindset Manifesto",
+    embed: "https://audiomack.com/embed/elevate360music/album/elevate-a-mindset-manifesto",
+    url: "https://audiomack.com/elevate360music/album/elevate-a-mindset-manifesto",
+    height: 400,
+  },
+} as const;
+
+function HomepageMusicPlayer() {
+  const [selection, setSelection] = useState<keyof typeof homepageMusic>("track");
+  const [loaded, setLoaded] = useState(false);
+  const current = homepageMusic[selection];
+
+  return (
+    <div className="mx-auto w-full max-w-md rounded-3xl border border-violet-500/25 bg-card p-4 shadow-xl sm:p-5">
+      <div className="flex items-center gap-4">
+        <img
+          src="/brand/elevate360-music.webp"
+          alt="Elevate360Music logo"
+          width={80}
+          height={80}
+          className="h-20 w-20 shrink-0 rounded-2xl object-cover"
+        />
+        <div className="min-w-0">
+          <p className="text-xs font-semibold tracking-wide text-violet-300">ELEVATE360MUSIC</p>
+          <h3 className="mt-1 break-words text-xl font-bold text-foreground">{current.title}</h3>
+        </div>
+      </div>
+
+      <div className="my-4 flex flex-wrap items-center gap-2" role="group" aria-label="Choose music">
+        {(["track", "album"] as const).map((choice) => (
+          <button
+            key={choice}
+            type="button"
+            aria-pressed={selection === choice}
+            onClick={() => setSelection(choice)}
+            className="rounded-full border border-violet-400/30 px-4 py-2 text-sm text-foreground aria-pressed:bg-violet-500/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+          >
+            {choice === "track" ? "Growth Season" : "Full album"}
+          </button>
+        ))}
+      </div>
+
+      {loaded ? (
+        <iframe
+          key={selection}
+          src={current.embed}
+          title={`Audiomack player: ${current.title}`}
+          width="100%"
+          height={current.height}
+          referrerPolicy="strict-origin-when-cross-origin"
+          className="block w-full rounded-xl border-0"
+          data-testid="iframe-audiomack-player"
+        />
+      ) : (
+        <div>
+          <Button type="button" onClick={() => setLoaded(true)} data-testid="load-homepage-music">
+            <Music className="mr-2 h-4 w-4" aria-hidden="true" />
+            Load Audiomack player
+          </Button>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Loads the Audiomack player on this page. Press Play in the player to listen.
+          </p>
+        </div>
+      )}
+
+      <a
+        href={current.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-violet-300 underline underline-offset-4"
+      >
+        Open {selection === "track" ? "track" : "album"} on Audiomack
+        <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
+
 interface StatCardProps {
   target: number;
   suffix?: string;
@@ -739,6 +825,15 @@ export default function Home() {
                 View Publications
               </a>
             </div>
+            <a
+              href="#music"
+              data-testid="button-home-music"
+              className="mx-auto inline-flex max-w-full items-center gap-3 rounded-full border border-violet-400/30 bg-card/80 px-3 py-2 text-left text-sm font-semibold text-foreground hover:bg-violet-500/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              <img src="/brand/elevate360-music.webp" alt="" width={36} height={36} className="h-9 w-9 shrink-0 rounded-full object-cover" />
+              <span>Listen to Elevate360Music</span>
+              <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>
@@ -1119,79 +1214,8 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="w-full md:w-1/2 flex justify-center reveal-right">
-                <div className="relative w-full max-w-md space-y-3">
-                  {/* Audiomack player card — replaces broken embed */}
-                  <a
-                    href="https://audiomack.com/elevate360music"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-testid="iframe-audiomack-player"
-                    className="group block overflow-hidden rounded-3xl border border-violet-500/20 shadow-2xl shadow-violet-900/30"
-                    style={{ background: "linear-gradient(135deg, hsl(270 40% 8%) 0%, hsl(240 40% 10%) 100%)" }}
-                  >
-                    {/* Header */}
-                    <div className="flex items-center justify-between px-5 pt-5 pb-3 border-b border-white/6">
-                      <div className="flex items-center gap-2.5">
-                        <span className="flex items-center justify-center w-8 h-8 rounded-lg" style={{ background: "#FF5500" }}>
-                          <Music className="h-4 w-4 text-white" />
-                        </span>
-                        <div>
-                          <p className="text-white font-bold text-sm leading-tight">elevate360music</p>
-                          <p className="text-white/40 text-xs">Audiomack</p>
-                        </div>
-                      </div>
-                      <span className="text-xs text-white/50 group-hover:text-white/80 transition">Listen →</span>
-                    </div>
-                    {/* Visualizer bars */}
-                    <div className="flex items-end justify-center gap-1 py-7 px-6">
-                      {[40, 65, 85, 55, 90, 70, 45, 80, 60, 95, 50, 75, 88, 42, 68].map((h, i) => (
-                        <div
-                          key={i}
-                          className="rounded-full opacity-80"
-                          style={{
-                            width: "6px",
-                            height: `${h * 0.8}px`,
-                            background: i % 3 === 0
-                              ? "linear-gradient(to top, #7c3aed, #a78bfa)"
-                              : i % 3 === 1
-                              ? "linear-gradient(to top, #FF5500, #ff8f66)"
-                              : "linear-gradient(to top, #6d28d9, #8b5cf6)",
-                          }}
-                        />
-                      ))}
-                    </div>
-                    {/* Track list preview */}
-                    <div className="px-5 pb-2 space-y-2">
-                      {[
-                        "Afrobeat Grooves",
-                        "Amapiano Vibes",
-                        "R&B & Neo-Soul",
-                      ].map((track, i) => (
-                        <div key={i} className="flex items-center gap-3 py-2 border-t border-white/5">
-                          <span className="w-5 h-5 rounded-full bg-violet-500/20 flex items-center justify-center flex-shrink-0">
-                            <svg className="h-2.5 w-2.5 text-violet-300 translate-x-px" fill="currentColor" viewBox="0 0 24 24">
-                              <path d="M8 5v14l11-7z" />
-                            </svg>
-                          </span>
-                          <span className="text-white/70 text-xs font-medium">{track}</span>
-                          <span className="ml-auto text-white/25 text-xs">elevate360music</span>
-                        </div>
-                      ))}
-                    </div>
-                    {/* CTA */}
-                    <div className="px-5 py-4">
-                      <span className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl text-sm font-semibold text-white transition group-hover:opacity-90" style={{ background: "#FF5500" }}>
-                        <Music className="h-4 w-4" />
-                        Open on Audiomack
-                      </span>
-                    </div>
-                  </a>
-                  <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1.5">
-                    <Music className="h-3 w-3 text-violet-400" />
-                    Streaming live · Powered by Audiomack
-                  </p>
-                </div>
+              <div className="w-full min-w-0 md:w-1/2">
+                <HomepageMusicPlayer />
               </div>
             </div>
           </div>
@@ -1735,7 +1759,7 @@ export default function Home() {
           },
           {
             q: "Where can I listen to Elevate360 music?",
-            a: "Elevate360 music is available on Audiomack under the name Elevate360Music. Visit the Music section above to open the Audiomack page directly, or search 'elevate360music' on Audiomack.",
+            a: "Elevate360 music is available on Audiomack under the name Elevate360Music. Use the player in the Music section above to listen here, or search 'elevate360music' on Audiomack.",
           },
           {
             q: "How do I stay updated on new releases?",
