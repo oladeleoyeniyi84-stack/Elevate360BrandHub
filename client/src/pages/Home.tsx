@@ -57,6 +57,21 @@ const featuredBook =
 const bookTogether = "https://m.media-amazon.com/images/I/61XmcRNAyTL._SY466_.jpg";
 const bookOneCleanMeal = "https://m.media-amazon.com/images/I/41zbjQDKkNL._SY466_.jpg";
 
+const youtubeChannel = "https://www.youtube.com/@Elevate360Official";
+const youtubeChannelTabs = [
+  { label: "Videos", path: "/videos" },
+  { label: "Shorts", path: "/shorts" },
+  { label: "Playlists", path: "/playlists" },
+] as const;
+
+// Curated from the public channel. Keep thumbnails local so the homepage
+// does not contact YouTube just to render this preview.
+const youtubeFeaturedShorts = [
+  { id: "uTTzsZrseUE", image: "short-practical-ai", title: "What AI Can Actually Do for Your Work" },
+  { id: "rdy9xcyeVsI", image: "short-music-milestone", title: "10,000 Streams on Audiomack" },
+  { id: "iexsLJwtEGc", image: "short-together", title: "Together: Let There Be Love" },
+] as const;
+
 const homepageMusic = {
   track: {
     title: "Growth Season",
@@ -936,54 +951,60 @@ export default function Home() {
             </h2>
             <p className="text-white/50 max-w-xl mx-auto">{t("section_youtube_sub")}</p>
           </div>
-          <div className="max-w-3xl mx-auto reveal">
-            {/* YouTube channel card — replaces broken playlist embed */}
+          <div className="max-w-3xl mx-auto reveal overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl">
             <a
-              href="https://www.youtube.com/@Elevate360Official"
+              href={youtubeChannel}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Open the Elevate360 Official YouTube channel"
               data-testid="link-youtube-channel"
-              className="group block relative rounded-3xl overflow-hidden shadow-2xl border border-white/10"
-              style={{ background: "hsl(220 50% 6%)" }}
+              className="group block rounded-t-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
             >
-              {/* Gradient backdrop */}
-              <div className="absolute inset-0 bg-gradient-to-br from-red-900/25 via-transparent to-black/60 pointer-events-none" />
-              {/* Top bar */}
-              <div className="relative flex items-center justify-between px-6 pt-6 pb-0">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-red-600 shadow-lg">
-                    <Youtube className="h-5 w-5 text-white" />
-                  </span>
-                  <div>
-                    <p className="text-white font-bold text-sm leading-tight">Elevate360Official</p>
-                    <p className="text-white/40 text-xs">@Elevate360Official</p>
-                  </div>
-                </div>
-                <span className="text-xs font-semibold px-3 py-1.5 rounded-full border border-red-500/40 text-red-400 bg-red-500/10 group-hover:bg-red-500/20 transition">
-                  Subscribe
-                </span>
+              <div className="bg-black">
+                <img src="/brand/youtube/channel-banner.webp" alt="" width={1138} height={188}
+                  loading="lazy" decoding="async" className="block h-auto w-full" />
               </div>
-              {/* Content area */}
-              <div className="relative px-6 py-10 flex flex-col items-center text-center gap-5">
-                {/* Play button */}
-                <div className="w-20 h-20 rounded-full bg-red-600/90 flex items-center justify-center shadow-2xl shadow-red-900/50 group-hover:scale-110 transition-transform duration-300">
-                  <svg className="h-9 w-9 text-white translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
+              <div className="flex flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
+                <img src="/brand/youtube/channel-avatar.webp" alt="" width={160} height={160}
+                  loading="lazy" decoding="async" className="h-14 w-14 shrink-0 rounded-full object-cover sm:h-16 sm:w-16" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-lg font-heading font-bold leading-tight text-white sm:text-xl">Elevate360 Official</p>
+                  <p className="mt-1 text-sm text-white/65">@Elevate360Official</p>
                 </div>
-                <div className="space-y-2 max-w-lg">
-                  <p className="text-white font-semibold text-lg">Watch on YouTube</p>
-                  <p className="text-white/50 text-sm leading-relaxed">
-                    Exclusive content, product showcases, app tutorials, and creator insights — straight from the Elevate360Official channel.
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-2 bg-red-600 hover:bg-red-500 transition text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg">
-                  <Youtube className="h-4 w-4" />
+                <span className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-red-700 px-4 text-sm font-semibold text-white transition group-hover:bg-red-600 sm:w-auto">
                   {t("cta_view_channel")}
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </span>
               </div>
             </a>
+            <nav aria-label="Browse the YouTube channel" className="flex flex-wrap gap-x-5 px-4 border-y border-white/10 sm:px-6">
+              {youtubeChannelTabs.map(({ label, path }) => (
+                <a key={label} href={youtubeChannel + path} target="_blank" rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-white/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <div className="px-4 py-4 sm:p-6">
+              <h3 className="mb-3 text-sm font-semibold text-white">Featured Shorts</h3>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {youtubeFeaturedShorts.map(({ id, image, title }) => (
+                  <li key={id}>
+                    <a href={`https://www.youtube.com/shorts/${id}`} target="_blank" rel="noopener noreferrer"
+                      className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                      <div className="relative overflow-hidden rounded-xl border border-white/10 bg-black">
+                        <img src={`/brand/youtube/${image}.webp`} alt="" width={480} height={360} loading="lazy"
+                          decoding="async" className="block aspect-[4/3] w-full object-cover" />
+                        <span aria-hidden="true" className="absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white transition group-hover:bg-red-700">
+                          <Youtube className="h-4 w-4" />
+                        </span>
+                      </div>
+                      <span className="mt-2 block text-sm font-medium leading-snug text-white/80 group-hover:text-white">{title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </section>
