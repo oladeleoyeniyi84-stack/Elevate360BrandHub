@@ -50,12 +50,18 @@ import heroBg from "@/assets/images/hero-bg.png";
 import appBondedlove from "@/assets/images/app-bondedlove.png";
 import appHealthwise from "@/assets/images/app-healthwise.png";
 import appVideoCrafter from "@/assets/images/app-videocrafter.png";
-import artStudioImg from "@assets/Elevate360Art_Studio_Presentation_1772460961759.png";
 
 const featuredBook =
   "https://m.media-amazon.com/images/I/41Ih48BpUEL._SY445_SX342_FMwebp_.jpg";
 const bookTogether = "https://m.media-amazon.com/images/I/61XmcRNAyTL._SY466_.jpg";
 const bookOneCleanMeal = "https://m.media-amazon.com/images/I/41zbjQDKkNL._SY466_.jpg";
+
+const etsyShop = "https://www.etsy.com/shop/Elevate360Official";
+const etsyFeaturedArt = [
+  { title: "Moonlit Walk in the Woods", slug: "4420414707/moonlit-walk-in-the-woods", image: "moonlit-walk" },
+  { title: "Enchanted Bird Art Print", slug: "4408226805/enchanted-bird-art-print-fantasy-peacock", image: "enchanted-bird" },
+  { title: "Lion Wall Art", slug: "4406884573/lion-wall-art-animal-fine-art-print", image: "lion-wall-art" },
+] as const;
 
 const youtubeChannel = "https://www.youtube.com/@Elevate360Official";
 const youtubeChannelTabs = [
@@ -324,6 +330,10 @@ export default function Home() {
   const bookingReturnFocusRef = useRef<HTMLElement | null>(null);
 
   const trackClick = useTrackClick();
+  const openEtsyShop = () => {
+    trackClick("art", "Etsy Art Studio");
+    trackRevenueEvent("affiliate_click", "marketplace_sale", { productName: "Etsy Art Studio" });
+  };
   useTrackPageView("home");
 
   const { lang, setLang, t } = useLanguage();
@@ -1108,9 +1118,9 @@ export default function Home() {
       {/* Art Studio Section */}
       <section id="art-studio" className="py-20 border-t border-white/10">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-amber-900/30 via-card to-card border border-amber-700/20 p-8 md:p-16">
+          <div className="relative rounded-[2.5rem] overflow-hidden bg-gradient-to-br from-amber-900/30 via-card to-card border border-amber-700/20 p-5 sm:p-8 md:p-12">
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-to-bl from-primary/10 to-transparent rounded-full blur-3xl -translate-y-1/3 translate-x-1/3 pointer-events-none"></div>
-            <div className="relative z-10 flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+            <div className="relative z-10 flex flex-col md:flex-row items-center gap-8 lg:gap-12">
               <div className="w-full md:w-1/2 space-y-6 reveal-left">
                 <div className="inline-flex items-center rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary">
                   <Palette className="h-4 w-4 mr-2" />
@@ -1123,15 +1133,13 @@ export default function Home() {
                   </span>
                 </h2>
                 <p className="text-lg text-muted-foreground leading-relaxed">
-                  Explore our exclusive collection of digital art, creative designs, and handcrafted visuals. From
-                  wall art to custom prints, each piece is designed to inspire and elevate your space.
+                  Shop storybook-inspired printable wall art, from expressive wildlife to quiet woodland scenes. Every featured piece is a digital download from Elevate360Art.
                 </p>
                 <ul className="space-y-3">
                   {[
-                    "Original digital artwork & prints",
-                    "Custom creative designs",
-                    "Unique handcrafted visuals",
-                    "New pieces added regularly",
+                    "Printable wildlife and nature artwork",
+                    "Shop digital downloads on Etsy",
+                    "Ask about a custom art commission",
                   ].map((item, i) => (
                     <li key={i} className="flex items-center text-foreground font-medium">
                       <div className="mr-3 h-6 w-6 rounded-full bg-primary/10 flex items-center justify-center text-primary text-sm">
@@ -1143,13 +1151,10 @@ export default function Home() {
                 </ul>
                 <div className="pt-4 flex flex-col sm:flex-row gap-3">
                   <a
-                    href="https://www.etsy.com/shop/Elevate360Official?sort_order=date_desc"
+                    href={etsyShop}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={() => {
-                      trackClick("art", "Etsy Art Studio");
-                      trackRevenueEvent("affiliate_click", "marketplace_sale", { productName: "Etsy Art Studio" });
-                    }}
+                    onClick={openEtsyShop}
                     data-testid="link-etsy-shop"
                     className="btn-primary shadow-lg hover:shadow-xl"
                   >
@@ -1167,14 +1172,41 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="w-full md:w-1/2 reveal-right">
-                <img
-                  src={artStudioImg}
-                  alt="Elevate360 Art Studio - Art speaks where words fall short"
-                  className="w-full h-auto rounded-2xl shadow-2xl"
-                  data-testid="img-art-studio"
-                  loading="lazy"
-                />
+              <div className="w-full min-w-0 md:w-1/2 reveal-right">
+                <div className="rounded-2xl border border-primary/25 bg-card shadow-xl">
+                  <a href={etsyShop} target="_blank" rel="noopener noreferrer" aria-label="Open the Elevate360Official Etsy shop"
+                    onClick={openEtsyShop} data-testid="link-etsy-storefront-preview"
+                    className="group block overflow-hidden rounded-t-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <img src="/brand/etsy/shop-banner.webp" alt="" width={1280} height={320}
+                      loading="lazy" decoding="async" className="block h-auto w-full bg-black" />
+                    <div className="flex items-center gap-3 px-4 py-4">
+                      <img src="/brand/etsy/shop-avatar.webp" alt="" width={144} height={144}
+                        loading="lazy" decoding="async" className="h-12 w-12 shrink-0 rounded-lg object-cover" />
+                      <div className="min-w-0 flex-1">
+                        <p className="break-words text-base font-bold leading-tight text-foreground">Elevate360Official</p>
+                        <p className="mt-1 text-sm text-muted-foreground">Elevate360Art on Etsy</p>
+                      </div>
+                      <ExternalLink className="h-5 w-5 shrink-0 text-primary transition group-hover:brightness-125" aria-hidden="true" />
+                    </div>
+                  </a>
+                  <div className="border-t border-white/10 px-4 py-4">
+                    <h3 className="mb-3 text-sm font-semibold text-foreground">Featured digital prints</h3>
+                    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-2 xl:grid-cols-3">
+                      {etsyFeaturedArt.map(({ title, slug, image }) => (
+                        <li key={slug}>
+                          <a href={`https://www.etsy.com/listing/${slug}`} target="_blank" rel="noopener noreferrer"
+                            onClick={() => trackClick("art", title)}
+                            className="group block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <img src={`/brand/etsy/${image}.webp`} alt="" width={480} height={480}
+                              loading="lazy" decoding="async" className="block aspect-square w-full rounded-lg border border-white/10 bg-amber-950/10 object-cover transition group-hover:brightness-110" />
+                            <span className="mt-2 block text-sm font-semibold leading-snug text-foreground">{title}</span>
+                            <span className="mt-1 block text-xs text-muted-foreground">Digital download</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
