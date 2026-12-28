@@ -11,7 +11,7 @@ export interface ConciergeLink {
 }
 
 export interface ConciergePageContext {
-  /** Human-readable page title, e.g. "Video Crafter" */
+  /** Human-readable page title, e.g. "BondedLove" */
   pageTitle: string;
   /** Site section grouping, e.g. "Applications" */
   section: string;
@@ -36,7 +36,7 @@ export const CONCIERGE_PAGE_CONTEXTS: Record<string, ConciergePageContext> = {
     greeting:
       "Welcome to Elevate360. I can help you discover AI solutions, digital tools, books, and growth strategies. What brings you here today?",
     knowledge:
-      "The visitor is on the Elevate360 homepage, which showcases the full brand ecosystem: mobile apps (Bondedlove, Healthwisesupport, Video Crafter), Amazon KDP books, the Etsy Art Studio, Audiomack music, consultation sessions, and the blog.",
+      "The visitor is on the Elevate360 homepage, which showcases the full brand ecosystem: mobile apps in private development (BondedLove and Healthwise Support), Amazon KDP books, the Etsy Art Studio, Audiomack music, consultation sessions, and the blog.",
     suggestedCta:
       "Help them find the right product or section; if they want tailored guidance, suggest booking a strategy session.",
     recommendedLinks: [
@@ -74,20 +74,6 @@ export const CONCIERGE_PAGE_CONTEXTS: Record<string, ConciergePageContext> = {
       { label: "Explore HealthWise", url: "https://www.elevate360official.com/apps/healthwise" },
       { label: "Healthwise: Stay Healthy (book)", url: "https://www.amazon.com/dp/B0GMBNPZC9" },
       { label: "One Clean Meal (book)", url: "https://www.amazon.com/dp/B0FSDTPVJC" },
-    ],
-  },
-  "/apps/video-crafter": {
-    pageTitle: "Video Crafter",
-    section: "Applications",
-    product: "Video Crafter",
-    greeting: "Let's build your next AI-powered video together. What are you creating?",
-    knowledge:
-      "The visitor is on the Video Crafter product page. Video Crafter is an intuitive video editing suite with professional-grade tools made accessible for creators of all levels. Product page: https://www.elevate360official.com/apps/video-crafter.",
-    suggestedCta:
-      "Guide them to https://www.elevate360official.com/apps/video-crafter; creators wanting content strategy can book an AI Content Consultation.",
-    recommendedLinks: [
-      { label: "Explore Video Crafter", url: "https://www.elevate360official.com/apps/video-crafter" },
-      { label: "Book a Session", url: `${SITE}/#book-session` },
     ],
   },
   "/blog": {

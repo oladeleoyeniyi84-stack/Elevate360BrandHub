@@ -9,7 +9,7 @@ const docs = [
     isPublished: true,
     content: `Elevate360Official is a digital brand ecosystem founded by Oladele Oyeniyi. The mission is to empower lives through technology and words. The brand operates across four verticals:
 
-1. MOBILE APPS — Practical apps solving real problems: Bondedlove (relationship companion for couples), Healthwisesupport (wellness and health tracking), Video Crafter (creative video editing app).
+1. MOBILE APPS — Practical apps solving real problems: BondedLove (relationship platform), Healthwise Support (wellness and health tracking); both remain in private development.
 
 2. BOOKS (Amazon KDP) — Accessible books on wellness and relationships: "Healthwise: Stay Healthy", "Together: Let There Be Love", "One Clean Meal" (healthy eating), "The Art of Mindful Living".
 

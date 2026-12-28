@@ -139,12 +139,6 @@ export default function Links() {
             label="Healthwisesupport"
             sublabel="Your wellness companion app"
           />
-          <LinkCard
-            href="/apps/video-crafter"
-            emoji="🎬"
-            label="Video Crafter"
-            sublabel="Professional video editing suite"
-          />
 
           {/* Books */}
           <SectionLabel>Books on Amazon</SectionLabel>

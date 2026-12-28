@@ -142,7 +142,7 @@ Elevate360Official is the second kind.
 
 The mission is simple: **empower lives through technology and words**. That mission expresses itself across multiple channels:
 
-- **Mobile Apps** — Bondedlove for relationships, Healthwisesupport for wellness, Video Crafter for content creators. Each app solves a real problem for real people.
+- **Mobile Apps** — BondedLove for relationships and Healthwise Support for wellness. Both apps remain in private development.
 - **KDP Books** — A growing library of practical, accessible books on topics from nutrition to relationships to personal growth.
 - **Etsy Art Studio** — Original digital artwork and printables that bring intentional beauty into everyday spaces.
 - **Audiomack Music** — Original tracks that translate the brand's values into sound and feeling.

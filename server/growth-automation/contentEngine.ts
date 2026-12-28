@@ -27,7 +27,7 @@ function fallbackIdeas(snap: GrowthSnapshot): ContentIdea[] {
   const intent = snap.leadScoring.topIntent ?? "brand";
   return [
     { title: `The story behind Elevate360: building products that elevate`, angle: "Brand narrative + mission", targetIntent: intent, channel: "blog" },
-    { title: `How our apps solve real problems (Bondedlove, Healthwise, Video Crafter)`, angle: "Product education", targetIntent: "apps", channel: "blog" },
+    { title: `How our apps in development aim to solve real problems (BondedLove and Healthwise Support)`, angle: "Product education", targetIntent: "apps", channel: "blog" },
     { title: `Inside Elevate360 Art Studio: from concept to canvas`, angle: "Behind-the-scenes", targetIntent: "art", channel: "blog" },
     { title: `What our books teach about growth and resilience`, angle: "Thought leadership", targetIntent: "books", channel: "blog" },
   ];

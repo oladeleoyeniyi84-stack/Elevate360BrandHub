@@ -25,7 +25,6 @@ export const PUBLIC_ROUTES: readonly PublicRoute[] = [
   { path: "/work", title: "Our Work, Collaborations & Digital Projects | Elevate360Official", description: "Explore Elevate360Official’s flagship platforms, AI systems, nonprofit collaborations, intelligent websites, digital experiences, analytics infrastructure, and current initiatives.", changefreq: "weekly", priority: "0.8" },
   { path: "/apps/bondedlove", title: "Bondedlove — Dating App | Elevate360Official", description: "Learn about Bondedlove, a relationship-focused app from Elevate360Official.", changefreq: "monthly", priority: "0.6" },
   { path: "/apps/healthwise", title: "Healthwisesupport — Wellness App | Elevate360Official", description: "Learn about Healthwisesupport, a wellness app from Elevate360Official.", changefreq: "monthly", priority: "0.6" },
-  { path: "/apps/video-crafter", title: "Video Crafter — Video Editing Suite | Elevate360Official", description: "Learn about Video Crafter, a video editing suite from Elevate360Official.", changefreq: "monthly", priority: "0.6" },
 ];
 
 export const PUBLIC_ROUTE_PATHS: ReadonlySet<string> = new Set(PUBLIC_ROUTES.map((route) => route.path));
