@@ -49,7 +49,6 @@ import { useLanguage, LANGUAGES } from "@/contexts/LanguageContext";
 import heroBg from "@/assets/images/hero-bg.png";
 import appBondedlove from "@/assets/images/app-bondedlove.png";
 import appHealthwise from "@/assets/images/app-healthwise.png";
-import appVideoCrafter from "@/assets/images/app-videocrafter.png";
 
 const featuredBook =
   "https://m.media-amazon.com/images/I/41Ih48BpUEL._SY445_SX342_FMwebp_.jpg";
@@ -583,7 +582,6 @@ export default function Home() {
             itemListElement: [
               { "@type": "SoftwareApplication", position: 1, name: "Bondedlove", applicationCategory: "LifestyleApplication" },
               { "@type": "SoftwareApplication", position: 2, name: "Healthwisesupport", applicationCategory: "HealthApplication" },
-              { "@type": "SoftwareApplication", position: 3, name: "Video Crafter", applicationCategory: "MultimediaApplication" },
               { "@type": "Book", position: 4, name: "Healthwise: Stay Healthy" },
               { "@type": "Book", position: 5, name: "Together: Let There Be Love" },
               { "@type": "Book", position: 6, name: "One Clean Meal: A 7-Day Reset" },
@@ -916,8 +914,8 @@ export default function Home() {
           </p>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <StatCard
-              target={3}
-              label="Mobile Apps"
+              target={2}
+              label="Apps in Development"
               description="Purpose-built apps connecting, healing & inspiring"
               emoji="📱"
               delay="0ms"
@@ -1034,12 +1032,12 @@ export default function Home() {
               Built with purpose. Refined with care. Released when ready.
             </p>
             <p className="text-base text-muted-foreground leading-relaxed">
-              Three digital experiences are undergoing private engineering, testing, and release-readiness reviews.
+              Two digital experiences are undergoing private engineering, testing, and release-readiness reviews.
               They are not available for public use, and no launch dates have been announced.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-stretch max-w-5xl mx-auto">
             {[
               {
                 slug: "bonded-love",
@@ -1056,14 +1054,6 @@ export default function Home() {
                 image: appHealthwise,
                 alt: "Healthwise Support product preview",
                 description: "A wellness-support experience in development, with attention to secure scheduling, privacy safeguards, and dependable service workflows.",
-              },
-              {
-                slug: "video-crafter",
-                name: "Video Crafter",
-                route: "/apps/video-crafter",
-                image: appVideoCrafter,
-                alt: "Video Crafter product preview",
-                description: "An AI-assisted creative video platform in development, focused on reliable processing, protected media, and creator workflows.",
               },
             ].map((app, index) => (
               <article
@@ -1105,7 +1095,7 @@ export default function Home() {
               We're not rushing the launch. We're building for reliability.
             </p>
             <p className="text-sm text-muted-foreground leading-relaxed">
-              All three applications remain closed to public use. Each will be released only after its own
+              Both applications remain closed to public use. Each will be released only after its own
               engineering and operational readiness checks have passed. No launch date has been announced.
             </p>
             <a href="/work" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline">
@@ -1616,7 +1606,6 @@ export default function Home() {
                   {[
                     { name: "Bondedlove", emoji: "💑", color: "#F4A62A" },
                     { name: "Healthwisesupport", emoji: "🩺", color: "#22c55e" },
-                    { name: "Video Crafter", emoji: "🎬", color: "#38bdf8" },
                     { name: "KDP Books", emoji: "📚", color: "#a78bfa" },
                     { name: "Etsy Art", emoji: "🎨", color: "#fb923c" },
                     { name: "Music", emoji: "🎵", color: "#f472b6" },
@@ -1630,11 +1619,11 @@ export default function Home() {
               </thead>
               <tbody>
                 {[
-                  { feature: "Free to use", vals: ["✓", "✓", "✓", "See listing", "—", "Free stream"] },
-                  { feature: "Platform", vals: ["Web / App", "Web / App", "Web / App", "Amazon", "Etsy", "Audiomack"] },
-                  { feature: "Category", vals: ["Dating", "Health", "Video edit", "Books", "Digital art", "Music"] },
-                  { feature: "In-app purchase", vals: ["Optional", "Optional", "Optional", "Purchase", "Purchase", "—"] },
-                  { feature: "Language", vals: ["Multi-lang", "Multi-lang", "Multi-lang", "English", "English", "Various"] },
+                  { feature: "Free to use", vals: ["Not available", "Not available", "See listing", "—", "Free stream"] },
+                  { feature: "Platform", vals: ["In development", "In development", "Amazon", "Etsy", "Audiomack"] },
+                  { feature: "Category", vals: ["Dating", "Health", "Books", "Digital art", "Music"] },
+                  { feature: "In-app purchase", vals: ["Not enabled", "Not enabled", "Purchase", "Purchase", "—"] },
+                  { feature: "Language", vals: ["In development", "In development", "English", "English", "Various"] },
                 ].map((row, i) => (
                   <tr key={i} className={`border-b border-white/5 ${i % 2 === 0 ? "bg-white/[0.02]" : ""}`}>
                     <td className="py-3 px-4 text-white/50 font-medium">{row.feature}</td>
@@ -1744,7 +1733,7 @@ export default function Home() {
                 {[
                   { year: "2023", event: "Founded Elevate360Official and launched the first mobile app, Bondedlove." },
                   { year: "2024", event: "Published first Amazon KDP book. Opened the Elevate360 Art Studio on Etsy." },
-                  { year: "2025", event: "Released two more apps — Healthwisesupport & Video Crafter. Published 2 additional books. Launched Audiomack music channel." },
+                  { year: "2025", event: "Expanded wellness app development. Published 2 additional books. Launched Audiomack music channel." },
                   { year: "2026", event: "Scaling the brand globally — growing across apps, books, and music." },
                 ].map(({ year, event }) => (
                   <div key={year} className="relative pb-7 last:pb-0">
@@ -1760,7 +1749,7 @@ export default function Home() {
               {/* Mini stat row */}
               <div className="grid grid-cols-3 gap-4 pt-2">
                 {[
-                  { n: "3", label: "Apps Built" },
+                  { n: "2", label: "Apps in Development" },
                   { n: "3", label: "Books Published" },
                   { n: "1", label: "Founder" },
                 ].map(({ n, label }) => (
@@ -1788,11 +1777,11 @@ export default function Home() {
           },
           {
             q: "Are the mobile apps free to use?",
-            a: "Visit each app page for current free and paid options. Some premium features may require payment.",
+            a: "Neither app is currently available for public use. Visit each project page for confirmed availability and pricing when announced.",
           },
           {
             q: "What platforms are the apps available on?",
-            a: "Visit each app page on this website for current access options and confirmed download links.",
+            a: "Both applications remain in private development. No public download links or release dates have been announced.",
           },
           {
             q: "Where can I buy Elevate360 books?",
@@ -2121,7 +2110,7 @@ export default function Home() {
                 color: "#38bdf8",
                 bg: "rgba(56,189,248,0.08)",
                 title: "App Development Consulting",
-                desc: "Leverage hands-on experience building Bondedlove, Healthwisesupport, and Video Crafter to get strategic guidance on your own digital product.",
+                desc: "Leverage hands-on experience building BondedLove and Healthwise Support to get strategic guidance on your own digital product.",
               },
               {
                 Icon: Mic,
@@ -2262,7 +2251,6 @@ export default function Home() {
               {[
                 { href: "/apps/bondedlove", label: "Bondedlove" },
                 { href: "/apps/healthwise", label: "Healthwisesupport" },
-                { href: "/apps/video-crafter", label: "Video Crafter" },
               ].map(({ href, label }) => (
                 <Link key={label} href={href}
                   data-testid={`link-footer-app-${label.toLowerCase().replace(/\s+/g, "-")}`}

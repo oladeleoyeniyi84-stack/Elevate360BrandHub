@@ -136,7 +136,7 @@ export async function buildDigestData(): Promise<DigestData> {
 export async function generateDigestNarrative(data: DigestData): Promise<string> {
   const wonDollars = (data.wonValue / 100).toFixed(2);
 
-  const prompt = `You are the AI business analyst for Elevate360Official — a brand portfolio by Oladele Oyeniyi featuring mobile apps (Bondedlove, Healthwisesupport, Video Crafter), Amazon KDP books, Etsy art studio, and Audiomack music.
+  const prompt = `You are the AI business analyst for Elevate360Official — a brand portfolio by Oladele Oyeniyi featuring two apps in private development (BondedLove and Healthwise Support), Amazon KDP books, Etsy art studio, and Audiomack music.
 
 Generate a concise, sharp weekly intelligence digest (200–280 words). Write in second person ("your brand", "you captured"). Use a confident, executive tone. No fluff.
 

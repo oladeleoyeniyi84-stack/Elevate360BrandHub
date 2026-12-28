@@ -94,9 +94,9 @@ const AUDIENCES: Audience[] = [
     accent: "#f472b6",
     title: "Creators & Personal Brands",
     description:
-      "Creative apps, branding, and content systems that help you build your audience and monetize your craft.",
-    ctaLabel: "Explore Video Crafter",
-    href: "/apps/video-crafter",
+      "Branding and content systems that help you build your audience and monetize your craft.",
+    ctaLabel: "Book a Strategy Session",
+    href: "/strategy-session",
     internal: true,
   },
 ];

@@ -13,14 +13,14 @@ import {
 } from "lucide-react";
 
 const PILLARS = [
-  { icon: Smartphone, title: "App Developer", body: "Builder of Bondedlove, Healthwisesupport, and Video Crafter — apps designed to connect, heal, and create." },
+  { icon: Smartphone, title: "App Developer", body: "Builder of BondedLove and Healthwise Support — apps designed for relationships and wellness." },
   { icon: BookOpen, title: "Published Author", body: "Amazon KDP author writing on wellness, relationships, and intentional living." },
   { icon: Palette, title: "Visual Artist", body: "Founder of Elevate360 Art Studio, producing original work sold worldwide on Etsy." },
   { icon: Music, title: "Music Producer", body: "Creator and producer with an original catalog published on Audiomack." },
 ];
 
 const MILESTONES = [
-  { stat: "3", label: "Mobile apps shipped" },
+  { stat: "2", label: "Apps in development" },
   { stat: "3+", label: "Books published" },
   { stat: "8", label: "Languages supported" },
   { stat: "1", label: "Mission: elevate the world" },

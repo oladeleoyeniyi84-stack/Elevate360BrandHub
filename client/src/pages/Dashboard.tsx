@@ -254,7 +254,7 @@ const CONTENT_TYPES: { key: ContentType; label: string; icon: React.ElementType;
   { key: "instagram_caption", label: "Instagram Caption", icon: Instagram, placeholder: "e.g. Announcing Bondedlove app — the dating app for real connections" },
   { key: "newsletter", label: "Newsletter Email", icon: Newspaper, placeholder: "e.g. Monthly update about new app features and book releases" },
   { key: "tweet", label: "Tweets / X Posts", icon: Twitter, placeholder: "e.g. Promote the Healthwise: Stay Healthy book for wellness readers" },
-  { key: "youtube_description", label: "YouTube Description", icon: Youtube, placeholder: "e.g. Tutorial video showing how to use Video Crafter to edit reels" },
+  { key: "youtube_description", label: "YouTube Description", icon: Youtube, placeholder: "e.g. Tutorial video on practical content creation" },
   { key: "product_description", label: "Product Description", icon: Package, placeholder: "e.g. Description for Healthwisesupport app on the App Store" },
   { key: "book_promo", label: "Book Promo Post", icon: BookOpen, placeholder: "e.g. Promo post for 'Together: Let There Be Love' targeting couples" },
   { key: "music_release", label: "Music Release Post", icon: Music, placeholder: "e.g. Announcing a new Afrobeat track on Audiomack" },

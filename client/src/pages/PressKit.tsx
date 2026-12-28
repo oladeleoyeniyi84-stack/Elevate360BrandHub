@@ -13,7 +13,7 @@ const BRAND_COLORS = [
 ];
 
 const PRODUCTS = [
-  { category: "Mobile Apps", items: ["Bondedlove — Couples relationship & communication app", "Healthwisesupport — Wellness & health tracking app", "Video Crafter — Creative video editing & production app"] },
+  { category: "Mobile Apps", items: ["Bondedlove — Couples relationship & communication app", "Healthwisesupport — Wellness & health tracking app"] },
   { category: "Books (Amazon KDP)", items: ["Healthwise: Stay Healthy — Wellness & nutrition guide", "Together: Let There Be Love — Relationship & couples guide", "One Clean Meal — Healthy eating & meal planning"] },
   { category: "Art Studio", items: ["Elevate360 Art Studio on Etsy — Custom digital & print art commissions"] },
   { category: "Music", items: ["Elevate360Music on Audiomack — Original music across multiple genres"] },
@@ -182,7 +182,7 @@ export default function PressKit() {
             Key Statistics
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {[["1", "Founder"], ["3", "Apps Built"], ["3", "Books Published"], ["1", "Art Studio"]].map(([n, l]) => (
+            {[["1", "Founder"], ["2", "Apps in Development"], ["3", "Books Published"], ["1", "Art Studio"]].map(([n, l]) => (
               <div key={l} className="border border-gray-200 rounded-xl p-4 text-center">
                 <p className="text-3xl font-black text-[#F4A62A]">{n}</p>
                 <p className="text-gray-600 text-sm mt-1">{l}</p>

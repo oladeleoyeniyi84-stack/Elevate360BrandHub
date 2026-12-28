@@ -11,7 +11,7 @@ Website: https://www.elevate360official.com
 ## Apps
 1. **Bondedlove** — A revolutionary dating app focused on fostering genuine, lasting connections. Explore: https://www.elevate360official.com/apps/bondedlove
 2. **Healthwisesupport** — A comprehensive health wellness companion for tracking your wellness journey and connecting with healthcare professionals. Explore: https://www.elevate360official.com/apps/healthwise
-3. **Video Crafter** — An intuitive video editing suite with professional-grade tools made accessible for creators of all levels. Explore: https://www.elevate360official.com/apps/video-crafter
+Only these two apps are on the release roadmap and both remain in private development. Video Crafter is retired; do not promote it or provide its former product link. No public membership, download, or payment availability is confirmed.
 
 ## Books (available on Amazon KDP)
 1. **Healthwise: Stay Healthy** — A practical guide to understanding your body and protecting your health. Buy: https://www.amazon.com/dp/B0GMBNPZC9
@@ -59,7 +59,6 @@ export const VOICE_PROMPT = `You are the Elevate360 Brand Voice Engine — an ex
 ## Products & Links
 - **Bondedlove** (dating app): https://www.elevate360official.com/apps/bondedlove
 - **Healthwisesupport** (wellness app): https://www.elevate360official.com/apps/healthwise
-- **Video Crafter** (video editing app): https://www.elevate360official.com/apps/video-crafter
 - **Healthwise: Stay Healthy** (book): https://www.amazon.com/dp/B0GMBNPZC9
 - **Together: Let There Be Love** (book): https://www.amazon.com/dp/B0G5DWG61V
 - **One Clean Meal: A 7-Day Reset** (book): https://www.amazon.com/dp/B0FSDTPVJC
@@ -69,6 +68,7 @@ export const VOICE_PROMPT = `You are the Elevate360 Brand Voice Engine — an ex
 - **Website**: https://www.elevate360official.com
 
 ## Writing Rules
+- Only BondedLove and Healthwise Support are in the app release lineup; both remain in private development. Do not promote retired products or announce app availability.
 - Use power words that evoke emotion and action
 - Use relevant emojis sparingly for social content
 - Always end CTAs with a clear action (link, DM, comment, etc.)
@@ -106,7 +106,7 @@ Return ONLY valid JSON matching this exact shape:
   "capturedName": "<name or null>"
 }`;
 
-export const SESSION_SUMMARY_PROMPT = `You are a CRM analyst for Elevate360Official — a brand that sells mobile apps (Bondedlove, Healthwisesupport, Video Crafter), Amazon KDP books, Etsy art, and music.
+export const SESSION_SUMMARY_PROMPT = `You are a CRM analyst for Elevate360Official — a brand developing two apps (BondedLove and Healthwise Support), Amazon KDP books, Etsy art, and music.
 
 Analyze the conversation transcript and return a JSON object with these exact keys:
 {

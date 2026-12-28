@@ -675,7 +675,7 @@ function SocialTab({ channels, campaigns }: { channels: { channel: string; label
       <div className="lux-card space-y-3">
         <h3 className="text-sm font-semibold text-white flex items-center gap-2"><PenTool className="h-4 w-4 text-[#F4A62A]" /> Draft a social workflow</h3>
         <form onSubmit={(e) => { e.preventDefault(); if (topic.trim()) draft.mutate(); }} className="flex flex-col md:flex-row gap-2">
-          <input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Topic (e.g. launch of Video Crafter)"
+          <input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Topic (e.g. meaningful connections)"
             data-testid="input-social-topic" className="flex-1 bg-white/6 border border-white/10 rounded-lg px-3 py-2.5 text-white placeholder-white/30" />
           <select value={channel} onChange={(e) => setChannel(e.target.value)} data-testid="select-social-channel"
             className="bg-white/6 border border-white/10 rounded-lg px-3 text-white">

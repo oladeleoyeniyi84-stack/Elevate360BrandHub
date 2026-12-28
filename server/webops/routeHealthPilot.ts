@@ -16,7 +16,6 @@ const routeSeeds = [
   "/work",
   "/apps/bondedlove",
   "/apps/healthwise",
-  "/apps/video-crafter",
 ] as const;
 
 async function main(): Promise<void> {
@@ -47,7 +46,7 @@ async function main(): Promise<void> {
     startedAt: new Date().toISOString(),
     approvedOrigins: [approvedOrigin],
     routeSeeds,
-    retiredRoutes: ["/guide"],
+    retiredRoutes: ["/guide", "/apps/video-crafter"],
     limits: {
       maxPages: 40,
       maxDepth: 1,

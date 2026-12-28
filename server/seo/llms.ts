@@ -17,7 +17,7 @@ the public content of ${u("/")}. It lists real, public pages only.
 ## About
 
 Elevate360Official is a digital brand ecosystem founded by Oladele Oyeniyi,
-spanning mobile apps (Bondedlove, Healthwisesupport, Video Crafter),
+spanning two apps in private development (BondedLove and Healthwise Support),
 Amazon-published books, original music, and visual art.
 
 - Homepage: ${u("/")}

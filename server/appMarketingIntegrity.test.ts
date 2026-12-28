@@ -5,10 +5,9 @@ import { readFileSync } from "node:fs";
 const pages = [
   ["Bonded Love", "BondedLoveProduct.tsx", "/apps/bondedlove"],
   ["Healthwise Support", "HealthWiseProduct.tsx", "/apps/healthwise"],
-  ["Video Crafter", "VideoCrafterProduct.tsx", "/apps/video-crafter"],
 ] as const;
 
-test("Engineering Updates keeps all three suspended apps in an informational Innovation Vault", () => {
+test("Engineering Updates keeps both suspended apps in an informational Innovation Vault", () => {
   const home = readFileSync("client/src/pages/Home.tsx", "utf8");
   const start = home.indexOf('{/* Engineering Updates / Innovation Vault: information only while apps are suspended */}');
   const end = home.indexOf('{/* Art Studio Section */}', start);
@@ -28,6 +27,7 @@ test("Engineering Updates keeps all three suspended apps in an informational Inn
     assert.ok(apps.includes(`name: "${name}"`), `${name} appears in Vault`);
     assert.ok(apps.includes(`route: "${route}"`), `${name} informational route exists`);
   }
+  assert.doesNotMatch(apps, /Video Crafter|video-crafter/i);
   assert.doesNotMatch(apps, /Open app|Book now|Buy now|Download app|Join waitlist/i);
   assert.doesNotMatch(apps, /href="\/pricing"|href="https:\/\/(?:crafter|healthwisesupport|bondedlove)/);
 });
@@ -39,4 +39,28 @@ test("suspended app information pages acknowledge unavailability without selling
     assert.match(s, /temporarily unavailable/, name);
     assert.doesNotMatch(s, /href="\/pricing"/, name);
   }
+});
+
+test("retired app is absent from public routing and promotion surfaces", () => {
+  for (const file of [
+    "client/src/App.tsx", "client/src/pages/Home.tsx", "client/src/pages/Links.tsx",
+    "client/src/pages/AboutFounder.tsx", "client/src/pages/PressKit.tsx",
+    "client/src/components/WhoWeHelpSection.tsx", "client/src/components/SEO.tsx",
+    "client/index.html", "shared/publicRoutes.ts", "shared/conciergeContext.ts",
+    "server/seo/llms.ts",
+  ]) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /video[ -]?crafter/i, file);
+  }
+  const routes = readFileSync("shared/publicRoutes.ts", "utf8");
+  assert.deepEqual([...routes.matchAll(/path: "(\/apps\/[^"]+)"/g)].map(m => m[1]), pages.map(p => p[2]));
+  const home = readFileSync("client/src/pages/Home.tsx", "utf8");
+  const table = home.slice(home.indexOf('data-testid="table-product-comparison"'), home.indexOf("</table>", home.indexOf('data-testid="table-product-comparison"')));
+  for (const m of table.matchAll(/vals: (\[[^\]]+\])/g)) {
+    assert.equal(JSON.parse(m[1]).length, 5, "comparison cells align with five remaining products");
+  }
+  const html = readFileSync("client/index.html", "utf8");
+  for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    JSON.parse(m[1]);
+  }
+  assert.doesNotMatch(html, /all three apps|free to download and use|download from the App Store/i);
 });

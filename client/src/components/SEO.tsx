@@ -27,7 +27,6 @@ export function SEO({
     "books",
     "music",
     "art",
-    "Video Crafter",
     "Bondedlove",
     "Healthwisesupport",
     "digital ecosystem",
