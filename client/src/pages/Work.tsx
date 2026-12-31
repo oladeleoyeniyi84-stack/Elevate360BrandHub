@@ -233,13 +233,18 @@ export default function Work() {
             turns ideas into secure, practical, and scalable digital experiences.
           </p>
           <div className="flex items-center gap-4 flex-wrap mt-8">
+            <ContactDialog>
+              <button type="button" data-testid="button-work-request-estimate" className="btn-primary inline-flex min-h-[44px] items-center gap-2 px-8 py-3">
+                Request a Project Estimate
+              </button>
+            </ContactDialog>
             <Link
               href="/strategy-session"
               onClick={() => trackWorkEvent("consultation_cta_click", { sourcePage: "work", targetRoute: "/strategy-session" })}
               data-testid="button-work-discuss"
-              className="btn-primary inline-flex min-h-[44px] items-center gap-2 px-8 py-3"
+              className="btn-secondary inline-flex min-h-[44px] items-center gap-2 px-8 py-3"
             >
-              Discuss Your Project
+              AI Growth Strategy Session · $97
             </Link>
             <a
               href="#featured-platforms"

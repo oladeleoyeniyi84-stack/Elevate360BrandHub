@@ -788,7 +788,7 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-56 md:pt-64 pb-12 overflow-hidden">
+      <section className="relative min-h-[85vh] flex items-center pt-28 sm:pt-36 md:pt-32 pb-12 overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img
             src={heroBg}
@@ -805,7 +805,7 @@ export default function Home() {
         </div>
 
         <div className="container relative z-10 mx-auto px-4 md:px-6">
-          <div className="max-w-4xl mx-auto text-center space-y-8">
+          <div className="max-w-5xl mx-auto text-center space-y-5 sm:space-y-6">
             <Link
               href="/strategy-session"
               data-testid="banner-revenue-strategy"
@@ -821,7 +821,7 @@ export default function Home() {
               Innovating digital experiences
             </div>
 
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-heading font-extrabold tracking-tight leading-tight animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-heading font-extrabold tracking-tight leading-tight animate-in fade-in slide-in-from-bottom-8 duration-700 delay-100">
               Build Smarter. Grow Faster.
               <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary via-[#ffe3a6] to-primary">
@@ -829,24 +829,25 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-[1.9] animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200 font-light mt-8">
-              Empowering lives through technology, artificial intelligence, education, and
-              digital innovation.
+            <p className="text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200 font-light mt-4">
+              Founder-led websites, AI automation, and digital transformation for businesses and organizations ready to grow.
+              Empowering lives through technology and words.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
-              <a href="#apps" data-testid="button-explore-apps" className="btn-primary w-full sm:w-auto">
-                <Smartphone className="h-5 w-5" />
-                Explore Apps
-              </a>
-              <a
-                href="#books"
-                data-testid="button-view-publications"
-                className="btn-secondary w-full sm:w-auto"
-              >
-                <BookOpen className="h-5 w-5" />
-                View Publications
-              </a>
+              <ContactDialog>
+                <button type="button" data-testid="button-home-request-estimate" className="btn-primary w-full sm:w-auto">
+                  <Handshake className="h-5 w-5" aria-hidden="true" />
+                  Request a Project Estimate
+                </button>
+              </ContactDialog>
+              <Link href="/work" data-testid="button-home-selected-work" className="btn-secondary w-full sm:w-auto">
+                Our Work <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </Link>
+            </div>
+            <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-white/70">
+              <a href="#apps" data-testid="button-explore-apps" className="hover:text-primary underline underline-offset-4">Explore Apps</a>
+              <a href="#books" data-testid="button-view-publications" className="hover:text-primary underline underline-offset-4">View Publications</a>
             </div>
             <a
               href="#music"
@@ -857,6 +858,36 @@ export default function Home() {
               <span>Listen to Elevate360Music</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
             </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Founder-led services: existing inquiry path, no new payment offers */}
+      <section id="services" aria-labelledby="home-services-heading" className="py-14 sm:py-20 border-t border-white/10 bg-background scroll-mt-28" data-testid="home-service-pathways">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+          <div className="mb-8 max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-primary mb-3">Work with Elevate360Official</p>
+            <h2 id="home-services-heading" className="text-3xl md:text-4xl font-heading font-bold tracking-tight">Make your next digital investment count.</h2>
+            <p className="mt-4 text-muted-foreground leading-relaxed">Choose the outcome that matters to your organization. We discuss your needs, scope, timeline and a tailored estimate before any commitment.</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { Icon: TrendingUp, title: "Websites that work harder", description: "Modern responsive websites, clearer calls to action and practical customer inquiry journeys." },
+              { Icon: Zap, title: "AI & workflow automation", description: "Reduce repetitive administration and make quote follow-up, intake and reporting more reliable." },
+              { Icon: ShieldCheck, title: "Digital transformation", description: "Practical strategy, platform improvements and responsible technology implementation for growing teams." },
+            ].map(({ Icon, title, description }) => (
+              <article key={title} className="rounded-2xl border border-white/10 bg-card p-6 flex flex-col gap-3">
+                <Icon className="h-7 w-7 text-primary" aria-hidden="true" />
+                <h3 className="font-heading text-lg font-bold">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+            <ContactDialog>
+              <button type="button" data-testid="button-service-estimate" className="btn-primary w-full sm:w-auto">Request a Project Estimate <ArrowRight className="h-4 w-4" aria-hidden="true" /></button>
+            </ContactDialog>
+            <a className="text-sm text-primary underline underline-offset-4 break-all" href="mailto:founder@elevate360official.com">founder@elevate360official.com</a>
           </div>
         </div>
       </section>
@@ -1260,6 +1291,32 @@ export default function Home() {
               <div className="w-full min-w-0 md:w-1/2">
                 <HomepageMusicPlayer />
               </div>
+            </div>
+            <div className="relative z-10 mt-10 border-t border-violet-400/20 pt-8" data-testid="homepage-2027-music-releases">
+              <div className="mb-6">
+                <p className="text-xs font-bold tracking-widest uppercase text-violet-300 mb-2">2027 release calendar</p>
+                <h3 className="text-2xl font-heading font-bold">Fresh sounds. New beginnings.</h3>
+                <p className="mt-2 text-sm text-muted-foreground">Follow Elevate360Music on Audiomack for these scheduled releases and the existing catalog.</p>
+              </div>
+              <div className="grid gap-5 md:grid-cols-2">
+                {[
+                  { title: "A Brighter Year (Happy New Year 2027)", image: "/brand/music/a-brighter-year-2027.jpg", date: "January 1, 2027", type: "Single · Afrobeats", description: "A celebration of fresh beginnings, hope and unity." },
+                  { title: "SEVEN DAWNS | 2027", image: "/brand/music/seven-dawns-2027.jpg", date: "January 8, 2027", type: "Album · 8 tracks", description: "Seven genre-spanning tracks plus the Yoruba highlife bonus, Ìrètí Tuntun." },
+                ].map((release) => (
+                  <article key={release.title} className="flex flex-col sm:flex-row gap-4 rounded-2xl border border-violet-400/20 bg-card/80 p-4">
+                    <img src={release.image} alt={`${release.title} cover artwork`} width={160} height={160} loading="lazy" className="h-40 w-40 shrink-0 rounded-xl object-cover" />
+                    <div className="min-w-0 flex flex-col gap-2">
+                      <p className="text-xs text-violet-300 font-semibold">{release.type}</p>
+                      <h4 className="font-heading text-lg font-bold break-words">{release.title}</h4>
+                      <p className="text-sm text-muted-foreground">Release date: {release.date}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{release.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <a href="https://audiomack.com/elevate360music" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-violet-300 underline underline-offset-4" data-testid="link-2027-release-artist" onClick={() => trackClick("music", "2027 releases")}>
+                Follow Elevate360Music on Audiomack <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
